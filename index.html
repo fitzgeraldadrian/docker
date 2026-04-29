@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrian Fitzgerald — Global ISV & Technology Ecosystem Alliances Manager | Docker</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --docker-blue: #086DD7;
+    --docker-dark: #091B2E;
+    --docker-mid: #0D2A4A;
+    --docker-light: #E8F4FF;
+    --accent: #00AEFF;
+    --accent-soft: #EAF6FF;
+    --text: #0A1628;
+    --muted: #5A6B7E;
+    --light-text: #8A9BAE;
+    --surface: #F4F8FC;
+    --white: #ffffff;
+    --border: #DDE8F2;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(9,27,46,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0 80px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo { width: 28px; height: 28px; background: var(--docker-blue); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; font-weight: 700; font-family: 'Fraunces', serif; }
+  .nav-title { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: white; }
+
+  .hero { background: var(--docker-dark); padding-top: 60px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,174,255,0.08) 0%, transparent 65%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .hero-left { padding: 80px 60px 80px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,174,255,0.12); border: 1px solid rgba(0,174,255,0.28); color: var(--accent); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 32px; width: fit-content; animation: fadeUp 0.6s ease both; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .hero-name { font-family: 'Fraunces', serif; font-size: clamp(42px, 5vw, 64px); font-weight: 700; color: white; line-height: 1.05; margin-bottom: 16px; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-name span { color: var(--accent); }
+  .hero-role { font-size: 17px; color: rgba(255,255,255,0.48); font-weight: 300; margin-bottom: 44px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-pitch { font-family: 'Fraunces', serif; font-size: clamp(17px, 2vw, 22px); font-weight: 300; font-style: italic; color: rgba(255,255,255,0.8); line-height: 1.55; border-left: 3px solid var(--accent); padding-left: 24px; margin-bottom: 48px; animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-cta { display: flex; gap: 12px; animation: fadeUp 0.6s 0.4s ease both; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--docker-blue); color: white; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+  .btn-primary:hover { background: #0659b8; transform: translateY(-1px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.72); text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 14px; transition: all 0.2s; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.13); }
+  .hero-right { background: var(--docker-mid); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; animation: fadeIn 0.8s 0.5s ease both; }
+  .hero-right::before { content: ''; position: absolute; bottom: -80px; left: -80px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(8,109,215,0.2) 0%, transparent 70%); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; position: relative; z-index: 2; }
+  .stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 28px 24px; border-radius: 12px; transition: all 0.3s; }
+  .stat-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+  .stat-number { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: white; line-height: 1; margin-bottom: 6px; }
+  .stat-number span { color: var(--accent); }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.38); line-height: 1.4; }
+
+  .docker-bar { background: linear-gradient(135deg, #086DD7 0%, #044A96 100%); padding: 28px 80px; display: flex; align-items: center; gap: 20px; }
+  .docker-icon { font-size: 26px; flex-shrink: 0; }
+  .docker-text { color: white; font-size: 15px; line-height: 1.55; }
+  .docker-text strong { font-weight: 600; }
+
+  section { padding: 100px 80px; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--docker-blue); margin-bottom: 12px; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(30px, 3.8vw, 46px); font-weight: 600; color: var(--text); line-height: 1.15; margin-bottom: 20px; }
+  .section-intro { font-size: 17px; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 60px; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .why-card { background: var(--surface); border-radius: 16px; padding: 32px; border: 1px solid transparent; transition: all 0.3s; }
+  .why-card:hover { border-color: var(--docker-blue); background: white; transform: translateY(-4px); box-shadow: 0 20px 60px rgba(8,109,215,0.1); }
+  .why-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(8,109,215,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 20px; }
+  .why-title { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .why-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .match-section { background: var(--docker-dark); }
+  .match-section .section-title { color: white; }
+  .match-section .section-label { color: var(--accent); }
+  .match-section .section-intro { color: rgba(255,255,255,0.48); }
+  .match-table { width: 100%; border-collapse: collapse; }
+  .match-table thead tr { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .match-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.3); padding: 0 0 16px; }
+  .match-table th:last-child { padding-left: 40px; }
+  .match-table td { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .match-table td:last-child { padding-left: 40px; }
+  .req-text { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 360px; }
+  .proof-row { display: flex; align-items: flex-start; gap: 10px; }
+  .check { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(0,174,255,0.18); color: var(--accent); font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+  .proof-text { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6; }
+  .proof-text strong { color: white; font-weight: 500; }
+
+  .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .proof-card { background: var(--surface); border-radius: 14px; padding: 32px; border: 1px solid var(--border); transition: all 0.3s; }
+  .proof-card:hover { border-color: var(--docker-blue); background: white; box-shadow: 0 12px 40px rgba(8,109,215,0.08); }
+  .proof-era { font-size: 11px; color: var(--docker-blue); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .proof-role { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .proof-org { font-size: 12px; color: var(--light-text); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .proof-wins { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proof-pill { font-size: 11px; padding: 4px 10px; border-radius: 100px; background: white; border: 1px solid var(--border); color: var(--muted); }
+  .proof-pill.hot { background: rgba(8,109,215,0.07); border-color: rgba(8,109,215,0.25); color: var(--docker-blue); font-weight: 500; }
+
+  .letter-section { background: var(--accent-soft); }
+  .letter-card { background: white; border-radius: 20px; padding: 60px; max-width: 800px; margin: 0 auto; border: 1px solid rgba(8,109,215,0.12); box-shadow: 0 30px 80px rgba(8,109,215,0.06); }
+  .letter-salutation { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .letter-body p { font-size: 16px; color: var(--text); line-height: 1.85; margin-bottom: 22px; }
+  .letter-body p strong { color: var(--docker-blue); font-weight: 500; }
+  .letter-sign { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .letter-sign-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .letter-sign-title { font-size: 13px; color: var(--muted); }
+
+  .footer-cta { background: var(--docker-dark); padding: 100px 80px; text-align: center; }
+  .footer-cta .section-title { color: white; margin-bottom: 16px; }
+  .footer-cta .section-intro { color: rgba(255,255,255,0.42); margin: 0 auto 40px; text-align: center; }
+  .contact-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .contact-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); color: rgba(255,255,255,0.72); padding: 12px 24px; border-radius: 100px; font-size: 14px; text-decoration: none; transition: all 0.2s; }
+  .contact-pill:hover { background: rgba(255,255,255,0.12); color: white; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  #pw-gate { position: fixed; inset: 0; z-index: 9999; background: var(--docker-dark); display: flex; align-items: center; justify-content: center; }
+  #pw-gate.hidden { display: none; }
+  .pw-box { background: var(--docker-mid); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 52px 48px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.5); }
+  .pw-logo { width: 48px; height: 48px; background: var(--docker-blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: white; margin: 0 auto 24px; }
+  .pw-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: white; margin-bottom: 8px; }
+  .pw-sub { font-size: 13px; color: rgba(255,255,255,0.38); margin-bottom: 32px; line-height: 1.5; }
+  .pw-input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 14px 18px; font-size: 15px; color: white; text-align: center; letter-spacing: 0.1em; outline: none; font-family: 'DM Sans', sans-serif; margin-bottom: 12px; transition: border-color 0.2s; }
+  .pw-input::placeholder { color: rgba(255,255,255,0.2); letter-spacing: 0; }
+  .pw-input:focus { border-color: var(--docker-blue); }
+  .pw-btn { width: 100%; background: var(--docker-blue); color: white; border: none; border-radius: 10px; padding: 14px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+  .pw-btn:hover { background: #0659b8; }
+  .pw-btn:active { transform: scale(0.98); }
+  .pw-error { font-size: 12px; color: #FF6B6B; margin-top: 10px; min-height: 18px; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  .pw-shake { animation: shake 0.4s ease; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; } .hero-right { display: none; }
+    .hero-left { padding: 100px 32px 80px; } section { padding: 70px 32px; }
+    .docker-bar { padding: 24px 32px; flex-direction: column; align-items: flex-start; }
+    .why-grid, .proof-grid { grid-template-columns: 1fr; } nav { padding: 0 24px; }
+    .nav-links { display: none; } .footer-cta { padding: 70px 32px; }
+    .letter-card { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">AF</div>
+    <span class="nav-title">Adrian Fitzgerald — Docker Application</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Docker</a></li>
+    <li><a href="#match">Role Match</a></li>
+    <li><a href="#proof">Career</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">Application — Global ISV & Technology Ecosystem Alliances Manager</div>
+      <h1 class="hero-name">Adrian<br><span>Fitzgerald</span><br>MBA</h1>
+      <p class="hero-role">Global Channel & Partnerships Leader &nbsp;·&nbsp; Dublin, Ireland</p>
+      <p class="hero-pitch">"I don't just manage ISV relationships. I build the co-sell engines that turn technology partnerships into measurable pipeline."</p>
+      <div class="hero-cta">
+        <a href="mailto:afitz27@gmail.com" class="btn-primary">↗ Get in touch</a>
+        <a href="#match" class="btn-secondary">See the role match</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">$0<span>→$1M</span></div>
+          <div class="stat-label">ARR built in a single quarter from a standing start</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span>30</span>%</div>
+          <div class="stat-label">Pipeline uplift from CoSell methodology implementation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">$<span>15M</span></div>
+          <div class="stat-label">Partner-influenced pipeline built at QAD globally</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span>15</span>+</div>
+          <div class="stat-label">Years building ISV, GSI & hyperscaler ecosystems</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCKER BAR -->
+<div class="docker-bar">
+  <div class="docker-icon">🐳</div>
+  <div class="docker-text">
+    <strong>Docker is at an inflection point.</strong> With Don Johnson at the helm, 24 million developers on the platform, and a clear AI-era growth strategy, the ISV ecosystem opportunity at Docker is enormous. Every DevOps, security, and AI tooling vendor wants to be natively embedded in Docker's workflow. I want to build that engine.
+  </div>
+</div>
+
+<!-- WHY DOCKER -->
+<section id="why">
+  <div class="section-label reveal">Why I want this role</div>
+  <h2 class="section-title reveal">Docker is the right company<br>at the right moment.</h2>
+  <p class="section-intro reveal">Three specific reasons this role is exactly where I want to be building next.</p>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">⚙️</div>
+      <h3 class="why-title">The ISV opportunity is generational</h3>
+      <p class="why-body">24 million developers use Docker as part of their daily workflow. That's an unmatched distribution platform for ISVs in DevOps, security, AI tooling, and cloud infrastructure. Building the co-sell engine that monetises those integrations — turning them from technical listings into joint pipeline — is exactly the kind of execution challenge I've built my career around.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🚀</div>
+      <h3 class="why-title">A builder's mandate, not a manager's</h3>
+      <p class="why-body">The spec says "define, operationalize, and scale the ISV co-selling motion." That's not relationship management — that's building a revenue engine from the ground up. I've done exactly this at Pluralsight (from $0 to $1M ARR in a quarter) and QAD ($15M pipeline from scratch). Docker needs someone who builds, not someone who manages what already exists.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🤖</div>
+      <h3 class="why-title">AI is Docker's next chapter</h3>
+      <p class="why-body">Docker Model Runner, GenAI Stack, AI-enhanced Docker Desktop — the company is embedding itself at the centre of how developers build and deploy AI applications. The ISV partnerships that get built in the next 12 months will define Docker's AI ecosystem for the next decade. This is the right moment to be in this seat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MATCH -->
+<section id="match" class="match-section">
+  <div class="section-label">Requirements vs reality</div>
+  <h2 class="section-title">Every requirement. Met.</h2>
+  <p class="section-intro">Here's how my background maps directly to what Docker is asking for.</p>
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th style="width:44%">What Docker needs</th>
+        <th style="width:56%">What I bring</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p class="req-text">5–10 years in enterprise software alliances, partnerships, or business development with a track record of scaling co-selling partnerships with ISVs</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text"><strong>15+ years</strong> in enterprise software partnerships — QAD, Pluralsight, Vodafone, BSkyB — with specific ISV experience including Veeva Systems, and hyperscaler co-sell partnerships with AWS, GCP, and Microsoft.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Define, operationalize, and scale the ISV co-selling motion — connecting strategic ISV and channel partners with direct and indirect selling teams</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">Implemented <strong>CoSell methodology</strong> with the SVP of Sales and Enterprise AEs at QAD — delivering a 30% pipeline uplift. Built the entire indirect GTM motion at Pluralsight from zero, integrating channel into the direct sales cycle from day one.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Strategic Recruitment: Identify and onboard ISV and technology partners that align with Docker's technical priorities</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">Recruited and onboarded <strong>10–25 GSIs, ISVs, RSIs, MSPs and Cloud Distributors</strong> at QAD across EMEA, NAMER and APAC. Led ISV joint GTM with Veeva Systems. Recruited Accenture, Ingram Micro and hyperscaler partnerships at Pluralsight.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Ecosystem Integration: Act as the bridge between partners, sales, and product to ensure integrations are commercialised and effectively sold in the field</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">At QAD, positioned as the <strong>senior cross-functional stakeholder</strong> between GSIs, the direct sales engine, and product teams. At Vodafone, held full P&L responsibility across the partner ecosystem — driving commercial alignment across BPO, Retail, and B2B partner types simultaneously.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Sales "Easy Button": Create playbooks and enablement materials that allow sales reps to efficiently leverage partner relationships</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">Designed <strong>Land & Grow partner playbooks</strong> at QAD based on EMEA geography, culture and market demand. Built partner enablement frameworks using MEDDICC & CoSell methodologies at Ecosystem Guru for US SaaS clients. Implemented BI dashboards for real-time KPI tracking at Vodafone.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Revenue Tracking: Track and report on partner-sourced and partner-influenced pipeline, ensuring reps realise measurable improvements</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">Built <strong>$15M in partner-influenced pipeline</strong> at QAD and tracked it rigorously against direct sales KPIs. At Vodafone, delivered 250% channel sales growth and 200% retail channel growth — all tied to measurable revenue accountability.</p></div></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="section-label reveal">Career highlights</div>
+  <h2 class="section-title reveal">Built from scratch. Scaled globally.</h2>
+  <p class="section-intro reveal">Every role has been about building something that didn't exist — or transforming something that wasn't working.</p>
+  <div class="proof-grid">
+    <div class="proof-card reveal">
+      <div class="proof-era">2023 – Present</div>
+      <div class="proof-role">Channel & Partnership Director</div>
+      <div class="proof-org">QAD · Global</div>
+      <div class="proof-wins">
+        <span class="proof-pill hot">$15M partner pipeline</span>
+        <span class="proof-pill hot">10–25 partners recruited</span>
+        <span class="proof-pill hot">30% pipeline uplift via CoSell</span>
+        <span class="proof-pill">ISV joint GTM (Veeva)</span>
+        <span class="proof-pill">GSI leadership</span>
+        <span class="proof-pill">NAMER · EMEA · APAC</span>
+      </div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-era">2022 – 2023</div>
+      <div class="proof-role">GTM Channel Lead, EMEA</div>
+      <div class="proof-org">Pluralsight · EMEA</div>
+      <div class="proof-wins">
+        <span class="proof-pill hot">$0 → $1M ARR in Q1</span>
+        <span class="proof-pill hot">Greenfield build</span>
+        <span class="proof-pill">AWS · GCP · Microsoft CoSell</span>
+        <span class="proof-pill">Accenture GSI</span>
+        <span class="proof-pill">Ingram Micro distribution</span>
+      </div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-era">2018 – 2022</div>
+      <div class="proof-role">Senior Channel & Partnership Leader</div>
+      <div class="proof-org">Vodafone Business</div>
+      <div class="proof-wins">
+        <span class="proof-pill hot">250% channel growth</span>
+        <span class="proof-pill hot">200% retail growth in 6 months</span>
+        <span class="proof-pill">Full P&L ownership</span>
+        <span class="proof-pill">BPO · Retail · B2B</span>
+      </div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-era">2015 – 2018</div>
+      <div class="proof-role">Founder & Fractional CRO</div>
+      <div class="proof-org">Ecosystem Guru · ecosystemguru.com</div>
+      <div class="proof-wins">
+        <span class="proof-pill hot">US SaaS GTM advisory</span>
+        <span class="proof-pill">MEDDICC & CoSell frameworks</span>
+        <span class="proof-pill">Hyperscaler partner recruitment</span>
+        <span class="proof-pill">EMEA market entry strategy</span>
+      </div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-era">2007 – 2015</div>
+      <div class="proof-role">Country Manager, SLT</div>
+      <div class="proof-org">BSkyB · Sky Business Ireland</div>
+      <div class="proof-wins">
+        <span class="proof-pill hot">€50M P&L</span>
+        <span class="proof-pill hot">100% revenue growth</span>
+        <span class="proof-pill">Senior Leadership Team</span>
+        <span class="proof-pill">50+ person cross-functional team</span>
+      </div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-era">Education</div>
+      <div class="proof-role">MBA + Executive Leadership</div>
+      <div class="proof-org">DkIT Ireland · Babson College, Boston</div>
+      <div class="proof-wins">
+        <span class="proof-pill">MBA 2008–2010</span>
+        <span class="proof-pill">Babson Entrepreneurship Program</span>
+        <span class="proof-pill">AWS Cloud Certified 2023</span>
+        <span class="proof-pill">Strategic Partnerships 2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="letter-section">
+  <div class="section-label reveal" style="text-align:center">A direct note</div>
+  <h2 class="section-title reveal" style="text-align:center; margin-bottom:48px;">To the Docker team</h2>
+  <div class="letter-card reveal">
+    <p class="letter-salutation">Dear Don, Mark, and the Docker Leadership Team,</p>
+    <div class="letter-body">
+      <p>I'll be direct: the Global ISV & Technology Ecosystem Alliances Manager role at Docker is one of the most compelling opportunities I've seen — and not because of the title. It's because of the specific mandate.</p>
+      <p>Docker has 24 million developers on its platform. That's not a distribution network — that's an ecosystem waiting to be activated. Every security vendor, every DevOps tooling company, every AI infrastructure player wants to be natively embedded in a Docker workflow. <strong>The co-sell engine that turns those integrations into joint pipeline doesn't fully exist yet. Someone has to build it.</strong> I've spent 15 years doing exactly that.</p>
+      <p>At Pluralsight I built an EMEA channel function from zero — scaling from $0 to $1M ARR in a single quarter by establishing CoSell partnerships with AWS, GCP, and Microsoft, and recruiting a network of GSIs including Accenture. At QAD I designed the company's first global ISV and partner GTM strategy, building $15M in partner-influenced pipeline and delivering a 30% uplift in total sales pipeline through a structured CoSell methodology. I've been the bridge between ISV partners, direct sales teams, and product organisations across EMEA, NAMER and APAC — making it easy for sales reps to leverage the ecosystem rather than work around it.</p>
+      <p>The spec describes wanting someone with an "execution and operational mindset" who "connects the teams, processes, and tools that turn partnerships into revenue engines." <strong>That is precisely what I do.</strong> Not relationship management. Not partner marketing. A working engine — with playbooks, KPIs, enablement materials, and CoSell motions that produce measurable pipeline.</p>
+      <p>I'd welcome the chance to talk. A 30-minute conversation would be enough to show you why this is the right fit — for Docker and for me.</p>
+    </div>
+    <div class="letter-sign">
+      <div class="letter-sign-name">Adrian Fitzgerald</div>
+      <div class="letter-sign-title">MBA &nbsp;·&nbsp; Global Channel & Partnerships Leader &nbsp;·&nbsp; Dublin, Ireland</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="footer-cta">
+  <p class="section-label" style="display:flex; justify-content:center; margin-bottom:16px;">Ready to talk</p>
+  <h2 class="section-title">Let's have that conversation.</h2>
+  <p class="section-intro">Available at short notice. Dublin timezone — works globally.</p>
+  <div class="contact-row reveal">
+    <a href="mailto:afitz27@gmail.com" class="contact-pill">✉ afitz27@gmail.com</a>
+    <a href="tel:+353879500092" class="contact-pill">📞 +353 87 9500092</a>
+    <a href="https://www.linkedin.com/in/fitzgeraldadrian/" target="_blank" class="contact-pill">in LinkedIn</a>
+    <a href="http://www.ecosystemguru.com" target="_blank" class="contact-pill">↗ ecosystemguru.com</a>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<!-- PASSWORD GATE -->
+<div id="pw-gate">
+  <div class="pw-box" id="pw-box">
+    <div class="pw-logo">AF</div>
+    <div class="pw-title">Protected page</div>
+    <div class="pw-sub">This page is private.<br>Enter the password to continue.</div>
+    <input type="password" id="pw-input" class="pw-input" placeholder="Enter password" autocomplete="off" onkeydown="if(event.key==='Enter') checkPw()"/>
+    <button class="pw-btn" onclick="checkPw()">View page →</button>
+    <div class="pw-error" id="pw-error"></div>
+  </div>
+</div>
+<script>
+(function() {
+  const CORRECT = 'Fitz27';
+  const KEY = 'af_docker_auth';
+  if (sessionStorage.getItem(KEY) === '1') document.getElementById('pw-gate').classList.add('hidden');
+  window.checkPw = function() {
+    const val = document.getElementById('pw-input').value.trim().replace(/\s+/g,'');
+    if (val.toLowerCase() === CORRECT.toLowerCase()) {
+      sessionStorage.setItem(KEY, '1');
+      const gate = document.getElementById('pw-gate');
+      gate.style.opacity = '0'; gate.style.transition = 'opacity 0.4s ease';
+      setTimeout(() => gate.classList.add('hidden'), 400);
+    } else {
+      document.getElementById('pw-error').textContent = 'Incorrect password. Please try again.';
+      const box = document.getElementById('pw-box');
+      box.classList.remove('pw-shake'); void box.offsetWidth; box.classList.add('pw-shake');
+      document.getElementById('pw-input').value = ''; document.getElementById('pw-input').focus();
+    }
+  };
+})();
+</script>
+</body>
+</html>
